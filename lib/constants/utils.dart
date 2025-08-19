@@ -103,7 +103,7 @@ class Utils {
 
   static Future<void> saveHistories(List<VideoModel> videos) async {
     final encode = jsonEncode(videos);
-    await _storage.write(key: "videoModels", value: encode);
+    await _storage.write(key: "videoModels_${Constants.user!.id}", value: encode);
     await Constants.fetchVideoHistoryModels();
   }
 
@@ -126,7 +126,7 @@ class Utils {
   }
 
   static Future<List<VideoModel>> getVideoHistories() async {
-    String result = await _storage.read(key: "videoModels") ?? "[]";
+    String result = await _storage.read(key: "videoModels_${Constants.user!.id}") ?? "[]";
     final decode = jsonDecode(result);
     List<VideoModel> models = [];
     if(decode is List<dynamic>) {

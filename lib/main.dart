@@ -26,7 +26,6 @@ void main() async {
   ]);
 
   await initializeDateFormatting('ko-KR', '');
-  await Constants.fetchVideoHistoryModels();
 
   runApp(const MyApp());
 }

@@ -108,7 +108,7 @@ class _SignUpScreen extends State<SignUpScreen> {
                                       ),
                                       children: <TextSpan>[
                                         TextSpan(
-                                          text: "(예 : 옥빚고)",
+                                          text: "(예 : 옥빛고/의여고)",
                                           style: TextStyle(
                                             fontSize: 14,
                                           ),

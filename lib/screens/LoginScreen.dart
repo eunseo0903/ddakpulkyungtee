@@ -55,7 +55,7 @@ class _LoginScreen extends State<LoginScreen> {
 
                       Container(
                         width: Get.width*.5,
-                        height: Get.width*.5*1.234,
+                        height: Get.width*.5,
                         child: Image.asset(ImageString.logo, fit: BoxFit.cover,),
                       ),
 
@@ -118,6 +118,7 @@ class _LoginScreen extends State<LoginScreen> {
 
             GestureDetector(
               onTap: () async {
+                print("딱풀경태 ㅎㅎ");
                 if(phoneController.text.isEmpty){
                   Utils.showToast("전화번호(ID)를 입력해 주세요");
                   return;
@@ -128,13 +129,13 @@ class _LoginScreen extends State<LoginScreen> {
                 Utils.showDialogWidget(context);
                 try{
                   var response = await DioClient.login(phoneController.text, passwordController.text);
-                  print(response);
+                  print("딱풀경태 response ${response}");
                   Constants.accessToken = response.data["accessToken"];
                   var userResponse = await DioClient.getUserInfo();
-                  print(userResponse);
+                  print("딱풀경태 userresponse ${userResponse}");
                   Constants.user = UserModel.fromJson(userResponse.data);
                   var videoResponse = await DioClient.getTodayVideos();
-                  print(videoResponse);
+                  print("딱풀경태 videoresponse ${videoResponse}");
                   Constants.todayVideos = videoResponse.data["data"].map((json) => VideoModel.fromJson(json)).toList().cast<VideoModel>();
                   Constants.videoHistories = await Utils.getVideoHistories();
 

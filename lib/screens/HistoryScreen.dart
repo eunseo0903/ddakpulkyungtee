@@ -50,9 +50,6 @@ class _HistoryScreen extends State<HistoryScreen> {
                       itemBuilder: (context, index){
                         return GestureDetector(
                           onTap: (){
-                            Utils.saveHistory(Constants.videoHistories[index]);
-                            DioClient.patchVideoViewCounts(Constants.videoHistories[index].id);
-                            Utils.urlLaunch(Constants.videoHistories[index].url);
                           },
                           child: Container(
                             color: Colors.transparent,

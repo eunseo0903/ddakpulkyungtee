@@ -66,7 +66,7 @@ class _SplashScreen extends State<SplashScreen> {
             alignment: Alignment.center,
             child: Container(
               width: Get.width*.2,
-              height: Get.width*.2*1.234,
+              height: Get.width*.2,
               child: Image.asset(ImageString.logo, fit: BoxFit.cover,),
             ),
           )
