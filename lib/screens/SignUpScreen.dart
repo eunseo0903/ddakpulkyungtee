@@ -109,6 +109,7 @@ class _SignUpScreen extends State<SignUpScreen> {
                           AppTextField(
                             hintText: "학교 이름을 입력해주세요",
                             textController: schoolController,
+                        
                           ),
                           const SizedBox(height: 24),
                           const Text.rich(
@@ -134,6 +135,7 @@ class _SignUpScreen extends State<SignUpScreen> {
                           AppTextField(
                             hintText: "학원 이름을 입력해주세요",
                             textController: academyController,
+                            
                           ),
                           const SizedBox(height: 24),
                           const Text.rich(
@@ -159,6 +161,7 @@ class _SignUpScreen extends State<SignUpScreen> {
                           AppTextField(
                             hintText: "소속 캠퍼스를 입력해주세요",
                             textController: campusController,
+                        
                           ),
                           const SizedBox(height: 24),
                           const Text.rich(
@@ -213,65 +216,65 @@ class _SignUpScreen extends State<SignUpScreen> {
                             keyBoardType: TextInputType.number,
                           ),
                           const SizedBox(height: 24),
-                          const Text.rich(
-                            TextSpan(
-                              text: "Password",
-                              style: TextStyle(
-                                color: Color(0xff0d141c),
-                                fontSize: 16,
-                                fontWeight: FontWeight.w500,
-                                fontFamily: ConstantString.lexend,
-                              ),
+
+                          // 이메일
+                          const Text(
+                            "이메일",
+                            style: TextStyle(
+                              color: Color(0xff0d141c),
+                              fontSize: 16,
+                              fontWeight: FontWeight.w500,
+                              fontFamily: ConstantString.lexend,
                             ),
                           ),
-                          const SizedBox(height: 12),
-                          AppTextField(
-                            hintText: "Password를 입력해주세요",
-                            textController: passwordController,
-                            obscureText: true,
-                            maxLines: 1,
-                          ),
-                          const SizedBox(height: 24),
-                          const Text.rich(
-                            TextSpan(
-                              text: "이메일",
-                              style: TextStyle(
-                                color: Color(0xff0d141c),
-                                fontSize: 16,
-                                fontWeight: FontWeight.w500,
-                                fontFamily: ConstantString.lexend,
-                              ),
-                            ),
-                          ),
-                          const SizedBox(height: 24,),
-
-                          const Text.rich(
-                            TextSpan(
-                              text: "Password 확인",
-                              style: TextStyle(
-                                color:Color(0xff0d141c),
-                                fontSize: 16,
-                                fontWeight: FontWeight.w500,
-                                fontFamily: ConstantString.lexend,
-                              ),
-                            ),
-                          ),
-                          const SizedBox(height: 12,),
-
-                          AppTextField(
-                            hintText: "Password를 다시 입력해주세요",
-                            textController: confirmPasswordController,
-                            obscureText: true,
-                            maxLines: 1,
-                          ),
-
                           const SizedBox(height: 12),
                           AppTextField(
                             hintText: "이메일을 입력해주세요",
                             textController: emailController,
                           ),
+
                           const SizedBox(height: 24),
-                        ],
+
+                          // 비밀번호
+                          const Text(
+                            "비밀번호",
+                            style: TextStyle(
+                              color: Color(0xff0d141c),
+                              fontSize: 16,
+                              fontWeight: FontWeight.w500,
+                              fontFamily: ConstantString.lexend,
+                            ),
+                          ),
+                          const SizedBox(height: 12),
+                          AppTextField(
+                            hintText: "비밀번호를 입력해주세요",
+                            textController: passwordController,
+                            obscureText: true,
+                            maxLines: 1,
+                          ),
+
+                          const SizedBox(height: 24),
+
+                          // 비밀번호 확인
+                          const Text(
+                            "비밀번호 확인",
+                            style: TextStyle(
+                              color: Color(0xff0d141c),
+                              fontSize: 16,
+                              fontWeight: FontWeight.w500,
+                              fontFamily: ConstantString.lexend,
+                            ),
+                          ),
+                          const SizedBox(height: 12),
+                          AppTextField(
+                            hintText: "비밀번호를 다시 입력해주세요",
+                            textController: confirmPasswordController,
+                            obscureText: true,
+                            maxLines: 1,
+                          ),
+
+                          const SizedBox(height: 24),  
+                        ],                    
                       ),
                     ),
                   ],
