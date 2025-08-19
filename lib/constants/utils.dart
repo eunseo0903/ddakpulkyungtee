@@ -1,12 +1,9 @@
 import 'dart:convert';
-import 'dart:ffi';
 
-import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_secure_storage/flutter_secure_storage.dart';
 import 'package:fluttertoast/fluttertoast.dart';
 import 'package:get/get.dart';
-import 'package:get/get_core/src/get_main.dart';
 import 'package:intl/intl.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import '../models/VideoModel.dart';
@@ -19,12 +16,12 @@ class Utils {
   static AndroidOptions _getAndroidOptions() => const AndroidOptions(
     encryptedSharedPreferences: true,
   );
-  static final _storage = new FlutterSecureStorage(aOptions: _getAndroidOptions());
+  static final _storage = FlutterSecureStorage(aOptions: _getAndroidOptions());
 
   // 오토 로그인 여부
   static Future<bool> isAutoLogin() async {
     String? isAutoLogin = await _storage.read(key: "isAutoLogin");
-    if(isAutoLogin == null || isAutoLogin! == "false") {
+    if(isAutoLogin == "false") {
       return false;
     }else{
       return true;
@@ -62,7 +59,7 @@ class Utils {
     showDialog(
         context: context,
         builder: (ctx) {
-          return Container(
+          return SizedBox(
             width: double.infinity,
             height: double.infinity,
             child: Center(
@@ -155,7 +152,7 @@ class Utils {
     showDialog(
         context: context,
         builder: (ctx) {
-          return Container(
+          return SizedBox(
             width: double.infinity,
             height: double.infinity,
             child: Center(
@@ -245,9 +242,9 @@ class Utils {
   }
 
   static Future<void> urlLaunch(String url) async {
-    Uri _uri = Uri.parse(url);
-    if (!await launchUrl(_uri)) {
-      throw Exception('Could not launch $_uri');
+    Uri uri = Uri.parse(url);
+    if (!await launchUrl(uri)) {
+      throw Exception('Could not launch $uri');
     }
   }
 

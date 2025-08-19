@@ -1,5 +1,4 @@
 import 'package:flutter/material.dart';
-import 'package:get/get.dart';
 
 import '../constants/constant_string.dart';
 
@@ -19,7 +18,7 @@ class AppText extends StatelessWidget {
   double? width;
 
   AppText(
-      {Key? key,
+      {super.key,
         required this.text,
         this.color,
         this.fontFamily,
@@ -31,8 +30,7 @@ class AppText extends StatelessWidget {
         this.fontWeight,
         this.width,
         this.maxLength,
-        this.textDecoration})
-      : super(key: key);
+        this.textDecoration});
 
   @override
   Widget build(BuildContext context) {
@@ -45,11 +43,11 @@ class AppText extends StatelessWidget {
       style: TextStyle(
         height: height,
         decoration: textDecoration ?? TextDecoration.none,
-        decorationColor: color ?? Color(0xff0d141c),
+        decorationColor: color ?? const Color(0xff0d141c),
         fontFamily: fontFamily ?? ConstantString.lexend,
         fontSize: fontSize ?? 16,
         fontWeight: fontWeight ?? FontWeight.w700,
-        color: color ?? Color(0xff0d141c),
+        color: color ?? const Color(0xff0d141c),
       ),
     );
   }

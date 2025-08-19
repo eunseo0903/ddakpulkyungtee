@@ -1,15 +1,12 @@
 
 import 'package:flutter/material.dart';
-import 'package:flutter/widgets.dart';
 import 'package:get/get.dart';
 
 import '../components/appText.dart';
 import '../constants/constants.dart';
-import '../constants/utils.dart';
-import '../network/DioClient.dart';
 
 class HistoryScreen extends StatefulWidget {
-  const HistoryScreen({Key? key}) : super(key: key);
+  const HistoryScreen({super.key});
 
   @override
   State<HistoryScreen> createState() {
@@ -31,11 +28,11 @@ class _HistoryScreen extends State<HistoryScreen> {
     return Scaffold(
       backgroundColor: Colors.white,
       body: Container(
-          margin: EdgeInsets.symmetric(horizontal: 16),
+          margin: const EdgeInsets.symmetric(horizontal: 16),
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.center,
             children: [
-              SizedBox(height: 18,),
+              const SizedBox(height: 18,),
 
               AppText(
                 text: "History",
@@ -46,21 +43,21 @@ class _HistoryScreen extends State<HistoryScreen> {
                   child: Constants.videoHistories.isNotEmpty ? ListView.builder(
                       shrinkWrap: true,
                       itemCount: Constants.videoHistories.length,
-                      padding: EdgeInsets.only(top: 24),
+                      padding: const EdgeInsets.only(top: 24),
                       itemBuilder: (context, index){
                         return GestureDetector(
                           onTap: (){
                           },
                           child: Container(
                             color: Colors.transparent,
-                            margin: EdgeInsets.only(bottom: 36),
+                            margin: const EdgeInsets.only(bottom: 36),
                             child: Column(
                               crossAxisAlignment: CrossAxisAlignment.start,
                               children: [
                                 Row(
                                   crossAxisAlignment: CrossAxisAlignment.start,
                                   children: [
-                                    Container(
+                                    SizedBox(
                                       width: Get.width*0.25,
                                       height: Get.width*0.25*0.56,
                                       child: ClipRRect(
@@ -70,7 +67,7 @@ class _HistoryScreen extends State<HistoryScreen> {
                                       ),
                                     ),
 
-                                    SizedBox(width: 16,),
+                                    const SizedBox(width: 16,),
 
                                     Expanded(
                                       child: Column(
@@ -83,7 +80,7 @@ class _HistoryScreen extends State<HistoryScreen> {
                                             height: 1.2,
                                             maxLine: 2,
                                             fontWeight: FontWeight.w500,
-                                            color: Color(0xff121417),
+                                            color: const Color(0xff121417),
                                           ),
 
                                           AppText(
@@ -92,7 +89,7 @@ class _HistoryScreen extends State<HistoryScreen> {
                                             fontSize: 14,
                                             height: 1.2,
                                             fontWeight: FontWeight.w400,
-                                            color: Color(0xff637587),
+                                            color: const Color(0xff637587),
                                           ),
                                         ],
                                       ),
@@ -102,7 +99,7 @@ class _HistoryScreen extends State<HistoryScreen> {
                                   ],
                                 ),
 
-                                SizedBox(height: 5,),
+                                const SizedBox(height: 5,),
 
                                 AppText(
                                   text: Constants.videoHistories[index].updatedAt,
@@ -110,7 +107,7 @@ class _HistoryScreen extends State<HistoryScreen> {
                                   fontSize: 14,
                                   height: 1.2,
                                   fontWeight: FontWeight.w400,
-                                  color: Color(0xff637587),
+                                  color: const Color(0xff637587),
                                 ),
                               ],
                             )
@@ -123,7 +120,7 @@ class _HistoryScreen extends State<HistoryScreen> {
                       fontSize: 14,
                       height: 1.2,
                       fontWeight: FontWeight.w400,
-                      color: Color(0xff4A789C),
+                      color: const Color(0xff4A789C),
                     ),
                   )
               )

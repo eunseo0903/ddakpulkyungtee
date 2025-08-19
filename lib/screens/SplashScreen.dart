@@ -3,7 +3,6 @@ import 'dart:async';
 import 'package:ddakpulkyungtee/constants/image_constants.dart';
 import 'package:ddakpulkyungtee/screens/LoginScreen.dart';
 import 'package:flutter/material.dart';
-import 'package:flutter/widgets.dart';
 import 'package:flutter_secure_storage/flutter_secure_storage.dart';
 import 'package:get/get.dart';
 
@@ -15,7 +14,7 @@ import '../network/DioClient.dart';
 import 'BottomNavScreen.dart';
 
 class SplashScreen extends StatefulWidget {
-  const SplashScreen({Key? key}) : super(key: key);
+  const SplashScreen({super.key});
 
   @override
   State<SplashScreen> createState() {
@@ -27,12 +26,12 @@ class SplashScreen extends StatefulWidget {
 class _SplashScreen extends State<SplashScreen> {
 
   Future<void> checkAutoLogin() async {
-    AndroidOptions _getAndroidOptions() => const AndroidOptions(
+    AndroidOptions getAndroidOptions() => const AndroidOptions(
       encryptedSharedPreferences: true,
     );
-    final _storage = new FlutterSecureStorage(aOptions: _getAndroidOptions());
-    String id = await _storage.read(key: "id") ?? "";
-    String password = await _storage.read(key: "password") ?? "";
+    final storage = FlutterSecureStorage(aOptions: getAndroidOptions());
+    String id = await storage.read(key: "id") ?? "";
+    String password = await storage.read(key: "password") ?? "";
 
     if(id.isNotEmpty && password.isNotEmpty){
       Utils.showDialogWidget(context);
@@ -44,9 +43,9 @@ class _SplashScreen extends State<SplashScreen> {
       Constants.todayVideos = videoResponse.data["data"].map((json) => VideoModel.fromJson(json)).toList().cast<VideoModel>();
       Constants.videoHistories = await Utils.getVideoHistories();
 
-      Get.offAll(BottomNavScreen());
+      Get.offAll(const BottomNavScreen());
     }else{
-      Get.offAll(LoginScreen());
+      Get.offAll(const LoginScreen());
     }
   }
 
@@ -64,7 +63,7 @@ class _SplashScreen extends State<SplashScreen> {
         children: [
           Align(
             alignment: Alignment.center,
-            child: Container(
+            child: SizedBox(
               width: Get.width*.2,
               height: Get.width*.2,
               child: Image.asset(ImageString.logo, fit: BoxFit.cover,),

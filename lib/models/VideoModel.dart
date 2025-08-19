@@ -27,7 +27,7 @@ class VideoModel {
       url = url.split("&list=")[0];
     }
     String youtubeId = url.substring(url.length -11);
-    thumbnail = "https://img.youtube.com/vi/${youtubeId}/0.jpg";
+    thumbnail = "https://img.youtube.com/vi/$youtubeId/0.jpg";
     DateTime now = DateTime.now();
     updatedAt = DateFormat("yyyy년 MM월 dd일(E)", "ko").format(now);
   }

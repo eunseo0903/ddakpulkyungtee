@@ -4,12 +4,11 @@ import 'package:ddakpulkyungtee/constants/constants.dart';
 import 'package:ddakpulkyungtee/constants/image_constants.dart';
 import 'package:ddakpulkyungtee/screens/SplashScreen.dart';
 import 'package:flutter/material.dart';
-import 'package:flutter/widgets.dart';
 import 'package:flutter_secure_storage/flutter_secure_storage.dart';
 import 'package:get/get.dart';
 
 class UserProfileScreen extends StatefulWidget {
-  const UserProfileScreen({Key? key}) : super(key: key);
+  const UserProfileScreen({super.key});
 
   @override
   State<UserProfileScreen> createState() {
@@ -32,10 +31,10 @@ class _UserProfileScreen extends State<UserProfileScreen> {
       backgroundColor: Colors.white,
       body: SafeArea(
         child: Container(
-          margin: EdgeInsets.symmetric(horizontal: 24, vertical: 16),
+          margin: const EdgeInsets.symmetric(horizontal: 24, vertical: 16),
           child: Column(
             children: [
-              Container(
+              SizedBox(
                 height: 36,
                 child: Stack(
                   children: [
@@ -45,7 +44,7 @@ class _UserProfileScreen extends State<UserProfileScreen> {
                         onTap: (){
                           Get.back();
                         },
-                        child: Icon(Icons.arrow_back_sharp, color: Colors.black, size: 24,),
+                        child: const Icon(Icons.arrow_back_sharp, color: Colors.black, size: 24,),
                       ),
                     ),
 
@@ -59,7 +58,7 @@ class _UserProfileScreen extends State<UserProfileScreen> {
                 ),
               ),
 
-              SizedBox(height: 36,),
+              const SizedBox(height: 36,),
 
               Expanded(
                   child: SingleChildScrollView(
@@ -69,7 +68,7 @@ class _UserProfileScreen extends State<UserProfileScreen> {
                           children: [
                             Image.asset(ImageString.userInfo, width: 48, height: 48,),
 
-                            SizedBox(width: 16,),
+                            const SizedBox(width: 16,),
 
                             AppText(
                               text: "${Constants.user!.name}\n${Constants.user!.email}",
@@ -78,13 +77,13 @@ class _UserProfileScreen extends State<UserProfileScreen> {
                           ],
                         ),
 
-                        SizedBox(height: 24,),
+                        const SizedBox(height: 24,),
 
                         Row(
                           children: [
                             Image.asset(ImageString.academy, width: 48, height: 48,),
 
-                            SizedBox(width: 16,),
+                            const SizedBox(width: 16,),
 
                             AppText(
                               text: "${Constants.user!.academyName}\n${Constants.user!.campusName}",
@@ -93,13 +92,13 @@ class _UserProfileScreen extends State<UserProfileScreen> {
                           ],
                         ),
 
-                        SizedBox(height: 24,),
+                        const SizedBox(height: 24,),
 
                         Row(
                           children: [
                             Image.asset(ImageString.school, width: 48, height: 48,),
 
-                            SizedBox(width: 16,),
+                            const SizedBox(width: 16,),
 
                             AppText(
                               text: "${Constants.user!.schoolName}\n",
@@ -108,13 +107,13 @@ class _UserProfileScreen extends State<UserProfileScreen> {
                           ],
                         ),
 
-                        SizedBox(height: 24,),
+                        const SizedBox(height: 24,),
 
                         Row(
                           children: [
                             Image.asset(ImageString.phone, width: 48, height: 48,),
 
-                            SizedBox(width: 16,),
+                            const SizedBox(width: 16,),
 
                             AppText(
                               text: "${Constants.user!.phoneNumber}\n${Constants.user!.parentPhoneNumber}",
@@ -129,28 +128,28 @@ class _UserProfileScreen extends State<UserProfileScreen> {
 
               GestureDetector(
                 onTap: () async {
-                  AndroidOptions _getAndroidOptions() => const AndroidOptions(
+                  AndroidOptions getAndroidOptions() => const AndroidOptions(
                     encryptedSharedPreferences: true,
                   );
-                  final _storage = new FlutterSecureStorage(aOptions: _getAndroidOptions());
-                  await _storage.write(key: "id",value: null);
-                  await _storage.write(key: "password",value: null);
+                  final storage = FlutterSecureStorage(aOptions: getAndroidOptions());
+                  await storage.write(key: "id",value: null);
+                  await storage.write(key: "password",value: null);
                   Constants.accessToken = null;
                   Constants.user = null;
-                  Get.offAll(SplashScreen());
+                  Get.offAll(const SplashScreen());
                 },
                 child: Container(
-                  margin: EdgeInsets.symmetric(vertical: 20),
-                  padding: EdgeInsets.symmetric(vertical: 12),
+                  margin: const EdgeInsets.symmetric(vertical: 20),
+                  padding: const EdgeInsets.symmetric(vertical: 12),
                   decoration: BoxDecoration(
-                      color: Color(0xffE8EDF5),
+                      color: const Color(0xffE8EDF5),
                       borderRadius: BorderRadius.circular(12)
                   ),
                   child: Center(
                     child: AppText(
                       text: "Log out",
                       fontSize: 14,
-                      color: Color(0xff0D141C),
+                      color: const Color(0xff0D141C),
                     ),
                   ),
                 ),

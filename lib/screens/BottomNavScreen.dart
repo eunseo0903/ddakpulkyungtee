@@ -2,15 +2,13 @@
 import 'package:ddakpulkyungtee/screens/HistoryScreen.dart';
 import 'package:ddakpulkyungtee/screens/UserProfileScreen.dart';
 import 'package:flutter/material.dart';
-import 'package:flutter/widgets.dart';
 import 'package:get/get.dart';
 import '../constants/color_constants.dart';
 import '../constants/image_constants.dart';
-import '../constants/utils.dart';
 import 'HomeScreen.dart';
 
 class BottomNavScreen extends StatefulWidget {
-  const BottomNavScreen({Key? key}) : super(key: key);
+  const BottomNavScreen({super.key});
 
   @override
   State<BottomNavScreen> createState() {
@@ -25,10 +23,10 @@ class _BottomNavScreen extends State<BottomNavScreen> with SingleTickerProviderS
   late final TabController tabController;
   int currentTabIndex = 0;
 
-  List<Widget> _widgetOptions = [
-    HomeScreen(),
-    HistoryScreen(),
-    UserProfileScreen()
+  final List<Widget> _widgetOptions = [
+    const HomeScreen(),
+    const HistoryScreen(),
+    const UserProfileScreen()
   ];
 
   @override
@@ -62,7 +60,7 @@ class _BottomNavScreen extends State<BottomNavScreen> with SingleTickerProviderS
                 Flexible(
                     child: TabBarView(
                       controller: tabController,
-                      physics: NeverScrollableScrollPhysics(),
+                      physics: const NeverScrollableScrollPhysics(),
                       children: _widgetOptions,
                     )
                 ),
@@ -78,19 +76,19 @@ class _BottomNavScreen extends State<BottomNavScreen> with SingleTickerProviderS
                         color: ConstantColor.black.withOpacity(0.1),
                         spreadRadius: 2,
                         blurRadius: 20,
-                        offset: Offset(0, 10), // changes position of shadow
+                        offset: const Offset(0, 10), // changes position of shadow
                       ),
                     ],
                   ),
                   child: TabBar(
                     controller: tabController,
-                    labelColor: Color(0xff0d141c),
-                    unselectedLabelColor: Color(0xff4a789c),
+                    labelColor: const Color(0xff0d141c),
+                    unselectedLabelColor: const Color(0xff4a789c),
                     indicatorColor: Colors.transparent,
                     dividerHeight: 0,
                     onTap: (index)  async {
                       if(index == 2){
-                        Get.to(UserProfileScreen());
+                        Get.to(const UserProfileScreen());
                       }
                     },
                     tabs: [

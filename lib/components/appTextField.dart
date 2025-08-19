@@ -39,7 +39,7 @@ class AppTextField extends StatelessWidget {
 
   AppTextField(
       {
-        Key? key,
+        super.key,
       this.keyBoardType,
       this.autoValidateMode,
       this.textInputAction,
@@ -68,9 +68,7 @@ class AppTextField extends StatelessWidget {
         this.maxLines,
         this.border,
         this.inputFormatters,
-      this.radious, this.radiousFouse})
-
-      : super(key: key);
+      this.radious, this.radiousFouse});
 
 
 
@@ -96,7 +94,7 @@ class AppTextField extends StatelessWidget {
       onFieldSubmitted: onSubmmited,
       inputFormatters: inputFormatters ?? [],
       style: TextStyle(
-        color: textColor ?? Color(0xff4a709c),
+        color: textColor ?? const Color(0xff4a709c),
         fontFamily:  ConstantString.lexend,
         fontSize: 16,
         fontWeight: FontWeight.w400,
@@ -116,23 +114,23 @@ class AppTextField extends StatelessWidget {
             borderSide: BorderSide.none,
             borderRadius: BorderRadius.circular(12)
         ),
-        fillColor: Color(0xffe8edf5),
+        fillColor: const Color(0xffe8edf5),
         filled: true,
         hintText: hintText,
         suffix: suffix,
         hintStyle: TextStyle(
           fontFamily:  ConstantString.lexend,
-          color: textColorHint ?? Color(0xff4a709c),
+          color: textColorHint ?? const Color(0xff4a709c),
           fontSize: 16,
           fontWeight: FontWeight.w400,
         ),
         prefixIcon: prefixIcon,
         suffixIcon: suffixIcon,
-        suffixIconConstraints: BoxConstraints(
+        suffixIconConstraints: const BoxConstraints(
           maxHeight: double.maxFinite,
         ),
         contentPadding:
-        EdgeInsets.symmetric(vertical: 10, horizontal: 16),
+        const EdgeInsets.symmetric(vertical: 10, horizontal: 16),
 
       ),
     );

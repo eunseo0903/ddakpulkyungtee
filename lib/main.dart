@@ -6,12 +6,10 @@ import 'package:flutter/services.dart';
 import 'package:get/get_navigation/src/root/get_material_app.dart';
 import 'package:intl/date_symbol_data_local.dart';
 
-import 'constants/color_constants.dart';
-import 'constants/constants.dart';
 
 void main() async {
   WidgetsFlutterBinding.ensureInitialized();
-  SystemChrome.setSystemUIOverlayStyle(SystemUiOverlayStyle(statusBarColor: Colors.transparent));
+  SystemChrome.setSystemUIOverlayStyle(const SystemUiOverlayStyle(statusBarColor: Colors.transparent));
 
 
 
@@ -43,11 +41,11 @@ class MyApp extends StatelessWidget {
           brightness: Platform.isIOS ? Brightness.light : Brightness.dark),
       builder: (context, child) =>
           MediaQuery(data: MediaQuery.of(context).copyWith(
-              textScaleFactor: 1.0
+              textScaler: const TextScaler.linear(1.0)
           ), child: child!),
       home: MediaQuery(
-        child: SplashScreen(),
-        data: MediaQuery.of(context).copyWith(textScaleFactor: 1.0),
+        data: MediaQuery.of(context).copyWith(textScaler: const TextScaler.linear(1.0)),
+        child: const SplashScreen(),
       ),
     );
   }

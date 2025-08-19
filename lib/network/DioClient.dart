@@ -1,22 +1,20 @@
 
 import 'dart:convert';
-import 'dart:io';
 
 import 'package:dio/dio.dart';
-import 'package:intl/intl.dart';
 
 import '../constants/constants.dart';
 import '../constants/utils.dart';
 
 class DioClient {
-  static final String baseUrl = "http://211.253.28.27:3000";
+  static const String baseUrl = "http://211.253.28.27:3000";
 
   static Dio getInstance(String baseUrl) {
     Dio dio = Dio(
         BaseOptions(
           baseUrl: baseUrl,
-          connectTimeout: Duration(seconds: 45),
-          receiveTimeout: Duration(seconds: 30),
+          connectTimeout: const Duration(seconds: 45),
+          receiveTimeout: const Duration(seconds: 30),
           validateStatus: (status) {
             return status! <= 500;
           },
@@ -26,7 +24,7 @@ class DioClient {
         onRequest: (options, handler) async {
           if((Constants.accessToken ?? "").isNotEmpty) {
             String token = "Bearer ${Constants.accessToken}";
-            options.headers["Authorization"] = "${token}";
+            options.headers["Authorization"] = token;
           }
           return handler.next(options);
         },
@@ -39,7 +37,7 @@ class DioClient {
             return handler.next(response);
           }
         },
-        onError: (DioError e, handler) async {
+        onError: (DioException e, handler) async {
           print("::: Api error : $e");
 
           if (e.response == null) {
@@ -65,7 +63,7 @@ class DioClient {
 
   static Future<Response> login(String phone, String password) {
     Dio loginDio = getInstance(baseUrl);
-    String encode = "Basic ${base64.encode(utf8.encode("${phone}:${password}"))}";
+    String encode = "Basic ${base64.encode(utf8.encode("$phone:$password"))}";
     loginDio.options.headers["authorization"] = encode;
     return loginDio.post("/api/v1/auth/user/login");
   }
@@ -96,6 +94,6 @@ class DioClient {
 
   static Future<Response> patchVideoViewCounts(int videoId) {
 
-    return getInstance(baseUrl).patch("/api/v1/videos/${videoId}/views");
+    return getInstance(baseUrl).patch("/api/v1/videos/$videoId/views");
   }
 }

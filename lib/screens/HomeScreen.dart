@@ -3,13 +3,12 @@ import 'package:ddakpulkyungtee/components/appText.dart';
 import 'package:ddakpulkyungtee/constants/utils.dart';
 import 'package:ddakpulkyungtee/network/DioClient.dart';
 import 'package:flutter/material.dart';
-import 'package:flutter/widgets.dart';
 import 'package:get/get.dart';
 
 import '../constants/constants.dart';
 
 class HomeScreen extends StatefulWidget {
-  const HomeScreen({Key? key}) : super(key: key);
+  const HomeScreen({super.key});
 
   @override
   State<HomeScreen> createState() {
@@ -31,11 +30,11 @@ class _HomeScreen extends State<HomeScreen> {
     return Scaffold(
       backgroundColor: Colors.white,
       body: Container(
-          margin: EdgeInsets.symmetric(horizontal: 16),
+          margin: const EdgeInsets.symmetric(horizontal: 16),
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.center,
             children: [
-              SizedBox(height: 18,),
+              const SizedBox(height: 18,),
 
               AppText(
                 text: "오늘의 강의",
@@ -46,7 +45,7 @@ class _HomeScreen extends State<HomeScreen> {
                   child: Constants.todayVideos.isNotEmpty ? ListView.builder(
                       shrinkWrap: true,
                       itemCount: Constants.todayVideos.length,
-                      padding: EdgeInsets.only(top: 24),
+                      padding: const EdgeInsets.only(top: 24),
                       itemBuilder: (context, index){
                         return GestureDetector(
                           onTap: (){
@@ -56,7 +55,7 @@ class _HomeScreen extends State<HomeScreen> {
                           },
                           child: Container(
                             color: Colors.transparent,
-                            margin: EdgeInsets.only(bottom: 36),
+                            margin: const EdgeInsets.only(bottom: 36),
                             child: Row(
                               crossAxisAlignment: CrossAxisAlignment.start,
                               children: [
@@ -76,15 +75,15 @@ class _HomeScreen extends State<HomeScreen> {
                                         fontSize: 14,
                                         height: 1.2,
                                         fontWeight: FontWeight.w400,
-                                        color: Color(0xff4A789C),
+                                        color: const Color(0xff4A789C),
                                       ),
                                     ],
                                   ),
                                 ),
 
-                                SizedBox(width: 16,),
+                                const SizedBox(width: 16,),
 
-                                Container(
+                                SizedBox(
                                   width: Get.width*0.35,
                                   height: Get.width*0.35*0.73,
                                   child: ClipRRect(
@@ -103,7 +102,7 @@ class _HomeScreen extends State<HomeScreen> {
                       fontSize: 14,
                       height: 1.2,
                       fontWeight: FontWeight.w400,
-                      color: Color(0xff4A789C),
+                      color: const Color(0xff4A789C),
                     ),
                   )
               )

@@ -6,9 +6,7 @@ import 'package:ddakpulkyungtee/models/VideoModel.dart';
 import 'package:ddakpulkyungtee/network/DioClient.dart';
 import 'package:ddakpulkyungtee/screens/BottomNavScreen.dart';
 import 'package:ddakpulkyungtee/screens/SignUpScreen.dart';
-import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
-import 'package:flutter/widgets.dart';
 import 'package:flutter_secure_storage/flutter_secure_storage.dart';
 import 'package:get/get.dart';
 
@@ -17,7 +15,7 @@ import '../constants/constants.dart';
 import '../constants/utils.dart';
 
 class LoginScreen extends StatefulWidget {
-  const LoginScreen({Key? key}) : super(key: key);
+  const LoginScreen({super.key});
 
   @override
   State<LoginScreen> createState() {
@@ -53,7 +51,7 @@ class _LoginScreen extends State<LoginScreen> {
 
                       SizedBox(height: Get.height*0.08,),
 
-                      Container(
+                      SizedBox(
                         width: Get.width*.5,
                         height: Get.width*.5,
                         child: Image.asset(ImageString.logo, fit: BoxFit.cover,),
@@ -62,7 +60,7 @@ class _LoginScreen extends State<LoginScreen> {
                       SizedBox(height: Get.height*0.08,),
 
                       Container(
-                        margin: EdgeInsets.symmetric(horizontal: 16),
+                        margin: const EdgeInsets.symmetric(horizontal: 16),
                         child: Column(
                           crossAxisAlignment: CrossAxisAlignment.start,
                           children: [
@@ -70,7 +68,7 @@ class _LoginScreen extends State<LoginScreen> {
                                 text: "전화번호(ID)"
                             ),
 
-                            SizedBox(height: 12,),
+                            const SizedBox(height: 12,),
 
                             AppTextField(
                               hintText: "전화번호(ID)",
@@ -78,13 +76,13 @@ class _LoginScreen extends State<LoginScreen> {
                               keyBoardType: TextInputType.number,
                             ),
 
-                            SizedBox(height: 36,),
+                            const SizedBox(height: 36,),
 
                             AppText(
                                 text: "Password"
                             ),
 
-                            SizedBox(height: 12,),
+                            const SizedBox(height: 12,),
 
                             AppTextField(
                               hintText: "Password",
@@ -92,17 +90,17 @@ class _LoginScreen extends State<LoginScreen> {
                               obscureText: true,
                               maxLines: 1,
                             ),
-                            SizedBox(height: 12,),
+                            const SizedBox(height: 12,),
                             Row(
                               mainAxisAlignment: MainAxisAlignment.end,
                               children: [
                                 GestureDetector(
                                   onTap: (){
-                                    Get.to(SignUpScreen());
+                                    Get.to(const SignUpScreen());
                                   },
                                   child: AppText(
                                     text: "회원가입",
-                                    color: Color(0xff4a709c),
+                                    color: const Color(0xff4a709c),
                                     fontWeight: FontWeight.w400,
                                   ),
                                 )
@@ -129,38 +127,38 @@ class _LoginScreen extends State<LoginScreen> {
                 Utils.showDialogWidget(context);
                 try{
                   var response = await DioClient.login(phoneController.text, passwordController.text);
-                  print("딱풀경태 response ${response}");
+                  print("딱풀경태 response $response");
                   Constants.accessToken = response.data["accessToken"];
                   var userResponse = await DioClient.getUserInfo();
-                  print("딱풀경태 userresponse ${userResponse}");
+                  print("딱풀경태 userresponse $userResponse");
                   Constants.user = UserModel.fromJson(userResponse.data);
                   var videoResponse = await DioClient.getTodayVideos();
-                  print("딱풀경태 videoresponse ${videoResponse}");
+                  print("딱풀경태 videoresponse $videoResponse");
                   Constants.todayVideos = videoResponse.data["data"].map((json) => VideoModel.fromJson(json)).toList().cast<VideoModel>();
                   Constants.videoHistories = await Utils.getVideoHistories();
 
-                  AndroidOptions _getAndroidOptions() => const AndroidOptions(
+                  AndroidOptions getAndroidOptions() => const AndroidOptions(
                     encryptedSharedPreferences: true,
                   );
-                  final _storage = new FlutterSecureStorage(aOptions: _getAndroidOptions());
-                  await _storage.write(key: "id",value: phoneController.text);
-                  await _storage.write(key: "password",value: passwordController.text);
-                  Get.offAll(BottomNavScreen());
+                  final storage = FlutterSecureStorage(aOptions: getAndroidOptions());
+                  await storage.write(key: "id",value: phoneController.text);
+                  await storage.write(key: "password",value: passwordController.text);
+                  Get.offAll(const BottomNavScreen());
                 }catch (e) {
                   Get.back();
                 }
               },
               child: Container(
-                margin: EdgeInsets.symmetric(horizontal: 16, vertical: 20),
-                padding: EdgeInsets.symmetric(vertical: 16),
+                margin: const EdgeInsets.symmetric(horizontal: 16, vertical: 20),
+                padding: const EdgeInsets.symmetric(vertical: 16),
                 decoration: BoxDecoration(
-                    color: Color(0xff0d7df2),
+                    color: const Color(0xff0d7df2),
                     borderRadius: BorderRadius.circular(12)
                 ),
                 child: Center(
                   child: AppText(
                     text: "Log in",
-                    color: Color(0xfff7fafc),
+                    color: const Color(0xfff7fafc),
                   ),
                 ),
               ),
